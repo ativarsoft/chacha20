@@ -90,8 +90,8 @@ package body ChaCha20 is
       Bytes : Unsigned_32)
    is
       Output : Data_Type (0 .. 63) := (others => 0);
-      C_Index : Element_Offset := C'First;
-      M_Index : Element_Offset := M'First;
+      C_Index : Element_Offset'Base := C'First;
+      M_Index : Element_Offset'Base := M'First;
       Remaining_Bytes : Unsigned_32 := Bytes;
    begin
       if Bytes = 0 then
@@ -139,7 +139,7 @@ package body ChaCha20 is
       Bytes : Unsigned_32)
    is
    begin
-      for I in 0 .. Element_Offset (Bytes) - 1 loop
+      for I in Stream'First .. Element_Offset (Bytes) - 1 loop
          Stream (I) := 0;
       end loop;
       Encrypt_Bytes (X, Stream, Stream, Bytes);
