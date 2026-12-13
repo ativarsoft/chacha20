@@ -90,8 +90,8 @@ package body ChaCha20 is
       Bytes : Unsigned_32)
    is
       Output : Data_Type (0 .. 63) := (others => 0);
-      C_Index : Element_Offset := C'First;
-      M_Index : Element_Offset := M'First;
+      C_Index : Element_Offset'Base := C'First;
+      M_Index : Element_Offset'Base := M'First;
       Remaining_Bytes : Unsigned_32 := Bytes;
    begin
       if Bytes = 0 then
