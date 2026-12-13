@@ -139,7 +139,7 @@ package body ChaCha20 is
       Bytes : Unsigned_32)
    is
    begin
-      for I in 0 .. Element_Offset (Bytes) - 1 loop
+      for I in Stream'First .. Element_Offset (Bytes) - 1 loop
          Stream (I) := 0;
       end loop;
       Encrypt_Bytes (X, Stream, Stream, Bytes);
